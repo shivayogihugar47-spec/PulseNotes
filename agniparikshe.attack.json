@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "pulsenotes",
+  "port": 3000,
+  "healthPath": "/health",
+  "users": [
+    { "name": "alice", "username": "alice", "password": "FAKE-alice-pass-0001" },
+    { "name": "bob", "username": "bob", "password": "FAKE-bob-pass-0002" }
+  ],
+  "login": { "path": "/login" },
+  "auth": { "header": "Authorization", "scheme": "Bearer" },
+  "resources": [
+    { "name": "note", "path": "/notes/{id}", "ownedIds": { "alice": ["1"], "bob": ["2"] }, "sensitiveFields": ["title", "body"] }
+  ]
+}

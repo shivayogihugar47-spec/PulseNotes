@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>PulseNotes — a calmer place for your thoughts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="loginScreen" class="login-screen">
+    <section class="login-card">
+      <a class="brand login-brand" href="#" aria-label="PulseNotes home"><span class="brand-mark">p</span><span>pulse<span class="brand-light">notes</span></span></a>
+      <div class="login-art" aria-hidden="true"><div class="art-sun"></div><div class="art-note art-note-one"><span></span><i></i><i></i><b>✳</b></div><div class="art-note art-note-two"><span></span><i></i><i></i><b>◒</b></div><div class="art-spark">✦</div></div>
+      <div class="login-copy"><p class="eyebrow">A little space for you</p><h1>Let your thoughts<br>find their place.</h1><p class="login-subtitle">The good ideas, the little reminders, and everything in between.</p></div>
+      <form id="loginForm" class="login-form">
+        <label for="username">Username</label><input id="username" name="username" autocomplete="username" placeholder="Try alice or bob" required>
+        <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+        <p id="loginError" class="form-error" role="alert"></p>
+        <button class="primary-button sign-in-button" type="submit">Sign in <span>→</span></button>
+      </form>
+      <p class="demo-hint">Demo access: <button data-demo="alice">alice</button> or <button data-demo="bob">bob</button></p>
+      <div class="login-footer"><span>Thoughtfully simple.</span><span>Made for your mind <span class="heart">♥</span></span></div>
+    </section>
+    <aside class="login-side"><div class="side-quote"><span class="quote-mark">“</span><blockquote>Almost everything will work again if you unplug it for a few minutes, including you.</blockquote><p>ANNE LAMOTT</p></div><div class="side-bottom"><span class="side-dot"></span> A softer way to get it all down.</div></aside>
+  </main>
+
+  <div id="app" class="app-shell hidden">
+    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">p</span><span>pulse<span class="brand-light">notes</span></span></a><div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search your notes…" aria-label="Search notes"><kbd>⌘ K</kbd></div><div class="top-actions"><button id="newNoteTop" class="new-note-button"><span>＋</span> New note</button><button id="avatarButton" class="avatar" aria-label="Account menu">A</button><div id="accountMenu" class="account-menu hidden"><span id="accountName">Signed in</span><button id="signOut">Sign out</button></div></div></header>
+    <div class="workspace"><aside class="sidebar"><div class="sidebar-scroll"><p class="nav-label">WORKSPACE</p><button class="nav-item active" data-filter="all"><span class="nav-icon">▦</span> All notes <span id="allCount" class="nav-count"></span></button><button class="nav-item" data-filter="starred"><span class="nav-icon star-icon">☆</span> Starred</button><div class="sidebar-section"><div class="section-heading"><span>YOUR NOTEBOOKS</span><button id="addNotebook" aria-label="Add notebook">＋</button></div><button class="notebook active" data-book="all"><span class="notebook-color color-lilac"></span> All notes</button><button class="notebook" data-book="Ideas"><span class="notebook-color color-peach"></span> Ideas <span class="book-count">2</span></button><button class="notebook" data-book="Personal"><span class="notebook-color color-mint"></span> Personal <span class="book-count">1</span></button><button class="notebook" data-book="Work"><span class="notebook-color color-blue"></span> Work <span class="book-count">1</span></button></div><div class="sidebar-tip"><span class="tip-icon">✳</span><p><strong>A thought is a thing.</strong><br>Give yours a place to stay.</p></div></div><div class="sidebar-profile"><div class="profile-avatar">A</div><div class="profile-text"><strong id="profileUser">Alex Morgan</strong><span>Free plan</span></div><button id="profileMore" aria-label="Account options">···</button></div></aside>
+      <section class="notes-area"><div class="content-heading"><div><div class="breadcrumbs">MY WORKSPACE <span>/</span> <b>ALL NOTES</b></div><h1 id="viewTitle">All notes <span id="headingCount"></span></h1><p class="view-subtitle">A collection of thoughts, saved as they came.</p></div><div class="view-controls"><button class="sort-button">↕ <span>Recently edited</span></button><button class="layout-button" aria-label="Grid view">▦</button></div></div><div id="notesGrid" class="notes-grid"></div><div id="emptyState" class="empty-state hidden"><div class="empty-illustration">✳</div><h2>No notes here yet</h2><p>Start with a thought. The rest can wait.</p><button class="primary-button" id="emptyCreate">Write a note <span>→</span></button></div><footer class="grid-footer"><span><span class="footer-pulse">●</span> All caught up</span><span id="footerCount"></span></footer></section>
+      <aside id="editorPane" class="editor-pane hidden"><div class="editor-toolbar"><button id="closeEditor" class="icon-button" aria-label="Close editor">←</button><span id="editorUpdated">JUST NOW</span><div><button id="starNote" class="icon-button star-button" aria-label="Star note">☆</button><button class="icon-button" aria-label="More options">···</button></div></div><div id="editorContent" class="editor-content"><div class="editor-tags"><span id="editorTag" class="editor-tag"><i></i> Personal</span><span class="private-tag"><span>◉</span> Only you</span></div><input id="editorTitle" class="editor-title" placeholder="Untitled note" aria-label="Note title"><textarea id="editorBody" class="editor-body" placeholder="Start writing…" aria-label="Note body"></textarea></div><div class="editor-bottom"><span><span class="save-dot"></span> Saved to your notes</span><button id="deleteNote">Move to trash</button></div></aside>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
